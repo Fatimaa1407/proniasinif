@@ -1,0 +1,71 @@
+﻿
+@using Pronia.Models
+
+@model List<Product>
+<a asp-controller="Product" asp-action="Create" class="btn btn-primary">Add Product</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Price</th>
+            <th scope="col">Image</th>
+            <th scope="col">Tags</th>
+            <th scope="col">Deleted Status</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var item in Model)
+        {
+        <tr>
+            <th scope="row">@item.Id</th>
+            <td>@item.Title</td>
+            <td>@item.Price</td>
+            <td>
+                <img style="width:40px; height:40px"src ="~/uploads/products/@item.ImageUrl"/>
+            </td>
+            <td>
+                    @{
+                        foreach(Tag tag in item.Tags)
+                        {
+                            @tag.Name
+                        }
+                    }
+            </td>
+               
+            <td>
+                    @if (!item.IsDeleted)
+                    {
+                        <span class="text-success">Active</span>
+                    }
+                    else
+                    {
+                        <span class="text-danger">InActive</span>
+                    }
+                </td>
+                <td>
+
+                @if (!item.IsDeleted)
+                {
+                        <form asp-controller="Product" asp-action="Delete" asp-route-id="@item.Id">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                        </form>
+                }
+                else
+                {
+                        <form asp-controller="Product" asp-action="Restore" asp-route-id="@item.Id">
+                            <button type="submit" class="btn btn-success">Restore</button>
+                        </form>
+                }
+                </td>
+                <td>
+                    <a class="btn btn-warning" asp-controller="Product" asp-action="Update" asp-route-id="@item.Id">Update</a>
+                </td>
+           
+        </tr>
+            
+        }
+    
+    </tbody>
+</table>
